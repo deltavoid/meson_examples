@@ -19,3 +19,16 @@ inc = include_directories('include')
 subdir('include')
 subdir('src')
 subdir('test')
+
+
+# 导入 pkgconfig 模块
+pkg_mod = import('pkgconfig')
+
+# 生成 .pc 文件
+pkg_mod.generate(
+  libraries : foolib,
+  version : '1.0',
+  name : 'libfoobar',
+  filebase : 'foobar',
+  description : 'A Library to barnicate your foos.'
+)
